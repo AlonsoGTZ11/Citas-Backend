@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL} # URL de la base de datos, por ejemplo: jdbc:postgresql://localhost:5432/tu_base_de_datos
+    username: ${DATABASE_USERNAME} # Usuario de la base de datos
+    password: ${DATABASE_PASSWORD} # Contraseña de la base de datos
+    driver-class-name: org.postgresql.Driver # Driver para PostgreSQL
+
+  jpa:
+    hibernate:
+      ddl-auto: none # Evita que Hibernate modifique el esquema
+    show-sql: true # Muestra las consultas SQL en los logs
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect # Dialecto para PostgreSQL
+        globally_quoted_identifiers: true # Habilita el uso de comillas dobles para respetar mayúsculas/minúsculas en nombres de tablas y columnas
+
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.xml # Ruta al archivo maestro de cambios de Liquibase
